@@ -582,6 +582,23 @@ a {
   .page-content {
     padding: 20px 16px;
   }
+  .profile-info {
+    display: none;
+  }
+  
+  .profile-trigger {
+    justify-content: center;
+    padding: 8px 0;
+  }
+  
+  .logout-button {
+    justify-content: center;
+    padding: 10px 6px;
+  }
+  
+  .logout-button span {
+    display: none;
+  }
 }
 
 /* =========================================================
@@ -632,3 +649,124 @@ a {
 }
 
 
+/* =========================================================
+   17. PERFIL DO USUÁRIO
+   Exibe o usuário conectado e a opção de logout.
+   ========================================================= */
+
+.profile-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.profile-trigger {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+}
+
+.profile-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.profile-avatar i {
+  font-size: 20px;
+  color: white;
+}
+
+.profile-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.profile-info strong {
+  color: white;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.profile-info span {
+  color: var(--color-sidebar-text);
+  font-size: 11px;
+}
+
+/* Botão de sair */
+
+.logout-button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.06);
+  color: #ffb4b4;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.logout-button i {
+  font-size: 16px;
+}
+
+.logout-button:hover {
+  background-color: rgba(255, 255, 255, 0.13);
+}
+
+/* =========================================================
+   18. AÇÕES DO CABEÇALHO
+   Posiciona o botão de tema no canto superior direito.
+   ========================================================= */
+
+.topbar {
+  justify-content: space-between;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+}
+
+.theme-toggle {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background-color: transparent;
+  color: var(--color-text);
+  font-size: 21px;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.theme-toggle:hover {
+  background-color: var(--color-background);
+  color: var(--color-primary);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}

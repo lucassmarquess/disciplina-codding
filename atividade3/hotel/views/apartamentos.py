@@ -1,11 +1,14 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from hotel.models import Apartamento
+from django.contrib.auth.decorators import login_required
 
+@login_required
 def listar_apartamentos(request):
     apartamentos = Apartamento.objects.all()
 
     return render(request, "hotel/apartamentos/listar.html", {"apartamentos": apartamentos})
 
+@login_required
 def cadastrar_apartamento(request):
     if request.method == "POST":
         numeracao = request.POST['numeracao']
@@ -21,6 +24,7 @@ def cadastrar_apartamento(request):
         return redirect("listar_apartamentos")
     return render(request, "hotel/apartamentos/cadastrar.html")
 
+@login_required
 def editar_apartamento(request, id):
     apartamento = get_object_or_404(Apartamento, id=id)
 
@@ -37,6 +41,7 @@ def editar_apartamento(request, id):
         return redirect("listar_apartamentos")
     return render(request, "hotel/apartamentos/editar.html", {'apartamento': apartamento})
 
+@login_required
 def excluir_apartamento(request, id):
     apartamento = get_object_or_404(Apartamento, id=id)
     

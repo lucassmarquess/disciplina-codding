@@ -4,12 +4,15 @@ from django.db.models import Q
 from django.utils import timezone
 from django.db import transaction
 from hotel.models import Hospedagem, Pessoa, Apartamento
+from django.contrib.auth.decorators import login_required
 
+@login_required
 def listar_hospedagens(request):
     hospedagens = Hospedagem.objects.all()
 
     return render(request, "hotel/hospedagens/listar.html", {'hospedagens': hospedagens})
 
+@login_required
 def cadastrar_hospedagem(request):
     pessoas = Pessoa.objects.filter(ativo=True)
     apartamentos = Apartamento.objects.filter(ativo=True, status=False)
@@ -83,6 +86,7 @@ def cadastrar_hospedagem(request):
         }
     )
 
+@login_required
 def editar_hospedagem(request, id):
     hospedagem = get_object_or_404(Hospedagem, id=id)
 
@@ -146,6 +150,7 @@ def editar_hospedagem(request, id):
         }
     )
 
+@login_required
 def encerrar_hospedagem(request, id):
     hospedagem = get_object_or_404(Hospedagem, id=id)
 
