@@ -68,18 +68,26 @@
               </a>
 
               {% if pessoa.ativo %}
-              <form
-                method="POST"
-                action="{% url 'excluir_pessoa' pessoa.id %}"
-                onsubmit="return confirm('Tem certeza que deseja inativar esta pessoa?');"
-              >
-                {% csrf_token %}
+                <form
+                  method="POST"
+                  action="{% url 'inativar_pessoa' pessoa.id %}"
+                  onsubmit="return confirm('Tem certeza que deseja inativar esta pessoa?');"
+                >
+                  {% csrf_token %}
 
-                <button type="submit" class="btn btn-danger btn-sm">
-                  <i class="bi bi-trash"></i>
-                  Excluir
-                </button>
-              </form>
+                  <button type="submit" class="btn btn-danger btn-sm">
+                    <i class="bi bi-trash"></i>
+                    Inativar
+                  </button>
+                </form>
+              {% else %}
+                <form method="POST" action="{% url 'ativar_pessoa' pessoa.id %}">
+                  {% csrf_token %}
+                  <button class="btn btn-secondary btn-sm">
+                    <i class="bi bi-arrow-counterclockwise"></i>
+                    Ativar
+                  </button>
+                </form>
               {% endif %}
             </div>
           </td>

@@ -1,4 +1,5 @@
 from django.shortcuts import render, redirect, get_object_or_404
+from django.contrib.auth.decorators import login_required
 from hotel.models import Pessoa
 from django.contrib.auth.decorators import login_required
 
@@ -43,10 +44,19 @@ def editar_pessoa(request, id):
     return render(request, "hotel/pessoas/editar.html", {"pessoa": pessoa})
 
 @login_required
-def excluir_pessoa(request, id):
+def inativar_pessoa(request, id):
     pessoa = get_object_or_404(Pessoa, id=id)
     
     pessoa.ativo = False
+    pessoa.save()
+
+    return redirect("listar_pessoas")
+
+@login_required
+def ativar_pessoa(request, id):
+    pessoa = get_object_or_404(Pessoa, id=id)
+    
+    pessoa.ativo = True
     pessoa.save()
 
     return redirect("listar_pessoas")

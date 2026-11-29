@@ -60,19 +60,32 @@
                 href="{% url 'editar_apartamento' apartamento.id %}"
                 class="btn btn-secondary btn-sm"
               >
+                <i class="bi bi-pencil"></i>
                 Editar
               </a>
+              
+              {% if apartamento.ativo %}
+                <form
+                  method="POST"
+                  action="{% url 'inativar_apartamento' apartamento.id %}"
+                  onsubmit="return confirm('Tem certeza que deseja inativar esse apartamento?');"
+                >
+                  {% csrf_token %}
+                  <button type="submit" class="btn btn-danger btn-sm">
+                    <i class="bi bi-trash"></i>
+                    Inativar
+                  </button>
+                </form>
+              {% else %}
+                <form method="POST" action="{% url 'ativar_apartamento' apartamento.id %}">
+                  {% csrf_token %}
+                  <button class="btn btn-secondary btn-sm">
+                    <i class="bi bi-arrow-counterclockwise"></i>
+                    Ativar
+                  </button>
 
-              <form
-                method="POST"
-                action="{% url 'excluir_apartamento' apartamento.id %}"
-                onsubmit="return confirm('Tem certeza que deseja inativar esse apartamento?');"
-              >
-                {% csrf_token %}
-                <button type="submit" class="btn btn-danger btn-sm">
-                  Excluir
-                </button>
-              </form>
+                </form>
+              {% endif %}
             </div>
           </td>
         </tr>
