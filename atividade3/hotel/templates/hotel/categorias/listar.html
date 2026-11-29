@@ -1,0 +1,79 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Categorias | HotelSystem{% endblock %}
+
+{% block page_heading %}
+<h1>Categorias</h1>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h2>Lista de Categirias</h2>
+    <p class="page-description">Gerencie as categorias do hotel.</p>
+  </div>
+
+  <a href="{% url 'cadastrar_categoria' %}" class="btn btn-primary">
+    + Cadastrar categoria
+  </a>
+</div>
+
+<div class="content-card">
+  <div class="table-container">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Categoria</th>
+          <th>Preço</th>
+          <th>Capacidade</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for categoria in categorias %}
+        <tr>
+          <td>{{ categoria.id }}</td>
+          <td>{{ categoria.categoria }}</td>
+          <td>R$ {{ categoria.preco }}</td>
+          <td>{{ categoria.capacidade }}</td>
+          
+          <td>
+              <div class="table-actions">
+                <a
+                  href="{% url 'editar_categoria' categoria.id %}"
+                  class="btn btn-secondary btn-sm"
+                >
+                  <i class="bi bi-pencil"></i>
+                  Editar
+                </a>
+  
+                <form
+                  method="POST"
+                  action="{% url 'excluir_categoria' categoria.id %}"
+                  onsubmit="return confirm('Tem certeza que deseja excluir essa categoria?');"
+                >
+                  {% csrf_token %}
+                  <button type="submit" class="btn btn-danger btn-sm">
+                    <i class="bi bi-trash"></i>
+                    Excluir
+                  </button>
+                </form>
+              </div>
+          </td>
+        </tr>
+
+        {% empty %}
+        <tr>
+          <td colspan="7" class="empty-state">
+            Nenhum apartamento cadastrado.
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

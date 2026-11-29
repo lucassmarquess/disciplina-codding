@@ -34,33 +34,48 @@
     {% endif %}
 
     <div class="form-group">
-      <label for="pessoa">Pessoa:</label>
-
-      <select name="pessoa" id="pessoa" required>
-        {% for pessoa in pessoas %}
-          <option
-            value="{{ pessoa.id }}"
-            {% if pessoa.id == hospedagem.pessoa_id %}selected{% endif %}
-          >
-            {{ pessoa.nome }}
-          </option>
-        {% endfor %}
-      </select>
-    </div>
-
-    <div class="form-group">
       <label for="apartamento">Apartamento:</label>
 
       <select name="apartamento" id="apartamento" required>
         {% for apartamento in apartamentos %}
           <option
             value="{{ apartamento.id }}"
+            data-capacidade="{{ apartamento.tipo.capacidade }}"
             {% if apartamento.id == hospedagem.apartamento_id %}selected{% endif %}
           >
-            {{ apartamento.numeracao }} - {{ apartamento.tipo }}
+            {{ apartamento.numeracao }} - {{ apartamento.tipo.categoria }}
+            (Capacidade: {{ apartamento.tipo.capacidade }} pessoas)
           </option>
         {% endfor %}
       </select>
+    </div>
+
+    <div class="form-group">
+      <label for="quantidade_pessoas">Quantidade de pessoas:</label>
+
+      <select id="quantidade_pessoas" required>
+        <option value="">Selecione a quantidade</option>
+      </select>
+    </div>
+
+    <div id="pessoas_container" class="form-group">
+      <label>Pessoas da hospedagem:</label>
+
+      <div id="lista_pessoas">
+        {% for pessoa in pessoas %}
+          <div class="pessoa-opcao">
+            <label>
+              <input
+                type="checkbox"
+                name="pessoas"
+                value="{{ pessoa.id }}"
+                {% if pessoa in hospedagem.pessoas.all %}checked{% endif %}
+              >
+              {{ pessoa.nome }}
+            </label>
+          </div>
+        {% endfor %}
+      </div>
     </div>
 
     <div class="form-group">
@@ -87,5 +102,82 @@
     </div>
   </form>
 </div>
+
+<script>
+  const apartamentoSelect = document.getElementById('apartamento');
+  const quantidadeSelect = document.getElementById('quantidade_pessoas');
+  const listaPessoas = document.getElementById('lista_pessoas');
+
+  const checkboxes = listaPessoas.querySelectorAll(
+    'input[name="pessoas"]'
+  );
+
+  const quantidadeAtual = {{ hospedagem.pessoas.count }};
+
+  function atualizarQuantidade() {
+    const opcao = apartamentoSelect.options[
+      apartamentoSelect.selectedIndex
+    ];
+
+    const capacidade = Number(opcao.dataset.capacidade);
+
+    quantidadeSelect.innerHTML =
+      '<option value="">Selecione a quantidade</option>';
+
+    for (let i = 1; i <= capacidade; i++) {
+      const option = document.createElement('option');
+
+      option.value = i;
+      option.textContent = i + (i === 1 ? ' pessoa' : ' pessoas');
+
+      quantidadeSelect.appendChild(option);
+    }
+
+    const selecionadas = listaPessoas.querySelectorAll(
+      'input[name="pessoas"]:checked'
+    );
+
+    if (selecionadas.length > 0) {
+      quantidadeSelect.value = selecionadas.length;
+    } else {
+      quantidadeSelect.value = '';
+    }
+
+    if (selecionadas.length === 0 && quantidadeAtual > 0) {
+      quantidadeSelect.value = Math.min(quantidadeAtual, capacidade);
+    }
+  }
+
+  apartamentoSelect.addEventListener('change', function () {
+    atualizarQuantidade();
+  });
+
+  quantidadeSelect.addEventListener('change', function () {
+    const quantidade = Number(this.value);
+
+    checkboxes.forEach(checkbox => {
+      checkbox.checked = false;
+    });
+
+    if (!quantidade) return;
+  });
+
+  checkboxes.forEach(checkbox => {
+    checkbox.addEventListener('change', function () {
+      const quantidade = Number(quantidadeSelect.value);
+
+      const selecionadas = listaPessoas.querySelectorAll(
+        'input[name="pessoas"]:checked'
+      );
+
+      if (selecionadas.length > quantidade) {
+        this.checked = false;
+        alert('Você selecionou a quantidade máxima de pessoas.');
+      }
+    });
+  });
+
+  atualizarQuantidade();
+</script>
 
 {% endblock %}

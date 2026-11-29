@@ -1,7 +1,11 @@
 
 {% extends 'base.html' %}
 
-{% block title %}Apartamentos{% endblock %}
+{% block title %}Apartamentos | HotelSystem{% endblock %}
+
+{% block page_heading %}
+<h1>Apartamentos</h1>
+{% endblock %}
 
 {% block content %}
 <div class="page-header">
@@ -22,7 +26,6 @@
         <tr>
           <th>ID</th>
           <th>Numeração</th>
-          <th>Preço da diária</th>
           <th>Tipo</th>
           <th>Status</th>
           <th>Ativo</th>
@@ -35,7 +38,6 @@
         <tr>
           <td>{{ apartamento.id }}</td>
           <td>{{ apartamento.numeracao }}</td>
-          <td>R$ {{ apartamento.preco_diaria }}</td>
           <td>{{ apartamento.tipo }}</td>
 
           <td>

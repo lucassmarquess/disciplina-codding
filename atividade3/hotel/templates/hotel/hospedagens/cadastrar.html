@@ -1,4 +1,4 @@
-
+ 
 {% extends 'base.html' %}
 
 {% block title %}Cadastrar Hospedagem | HotelSystem{% endblock %}
@@ -30,7 +30,9 @@
     {% csrf_token %}
 
     {% if erro %}
-      <p style="color: red; margin-bottom: 20px;">{{ erro }}</p>
+      <p style="color: red; margin-bottom: 20px;">
+        {{ erro }}
+      </p>
     {% endif %}
 
     <div class="form-group">
@@ -42,9 +44,10 @@
         {% for apartamento in apartamentos %}
           <option
             value="{{ apartamento.id }}"
-            data-tipo="{{ apartamento.tipo }}"
+            data-capacidade="{{ apartamento.tipo.capacidade }}"
           >
-            {{ apartamento.numeracao }} - {{ apartamento.tipo }}
+            {{ apartamento.numeracao }} - {{ apartamento.tipo.categoria }}
+            (Capacidade: {{ apartamento.tipo.capacidade }} pessoas)
           </option>
         {% endfor %}
       </select>
@@ -64,7 +67,21 @@
       style="display: none;"
     >
       <label>Pessoas da hospedagem:</label>
-      <div id="lista_pessoas"></div>
+
+      <div id="lista_pessoas">
+        {% for pessoa in pessoas %}
+          <div class="pessoa-opcao">
+            <label>
+              <input
+                type="checkbox"
+                name="pessoas"
+                value="{{ pessoa.id }}"
+              >
+              {{ pessoa.nome }}
+            </label>
+          </div>
+        {% endfor %}
+      </div>
     </div>
 
     <div class="form-actions">
@@ -84,135 +101,77 @@
 </div>
 
 <script>
-  const apartamento = document.getElementById("apartamento");
-  const quantidade = document.getElementById("quantidade_pessoas");
-  const pessoasContainer = document.getElementById("pessoas_container");
-  const listaPessoas = document.getElementById("lista_pessoas");
+  const apartamentoSelect = document.getElementById('apartamento');
+  const quantidadeSelect = document.getElementById('quantidade_pessoas');
+  const pessoasContainer = document.getElementById('pessoas_container');
+  const listaPessoas = document.getElementById('lista_pessoas');
 
-  
+  const checkboxes = listaPessoas.querySelectorAll(
+    'input[name="pessoas"]'
+  );
 
-const pessoasDisponiveis = [
-  {% for pessoa in pessoas %}
-    {
-      id: "{{ pessoa.id }}",
-      nome: "{{ pessoa.nome|escapejs }}"
-    }{% if not forloop.last %},{% endif %}
-  {% endfor %}
-];
+  apartamentoSelect.addEventListener('change', function () {
+    const opcao = this.options[this.selectedIndex];
+    const capacidade = Number(opcao.dataset.capacidade);
 
+    quantidadeSelect.innerHTML = '';
+    quantidadeSelect.disabled = true;
+    pessoasContainer.style.display = 'none';
 
-
-  // Define o limite de pessoas conforme o tipo do apartamento.
-  function atualizarQuantidade() {
-    const opcao = apartamento.options[apartamento.selectedIndex];
-
-    quantidade.innerHTML = "";
-    listaPessoas.innerHTML = "";
-    pessoasContainer.style.display = "none";
-
-    if (!opcao || !opcao.value) {
-      quantidade.disabled = true;
-      quantidade.add(
-        new Option("Selecione um apartamento primeiro", "")
-      );
-      return;
-    }
-
-    const tipo = (opcao.dataset.tipo || "")
-      .trim()
-      .toLowerCase();
-
-    const limites = {
-      "padrão": 2,
-      "padrao": 2,
-      "luxo": 3,
-      "master": 4
-    };
-
-    const limite = limites[tipo] || 0;
-
-    quantidade.disabled = false;
-    quantidade.add(new Option("Selecione", ""));
-
-    for (let i = 1; i <= limite; i++) {
-      quantidade.add(
-        new Option(
-          i + (i === 1 ? " pessoa" : " pessoas"),
-          i
-        )
-      );
-    }
-
-    if (limite === 0) {
-      quantidade.disabled = true;
-      quantidade.innerHTML = "";
-      quantidade.add(new Option("Tipo não configurado", ""));
-    }
-  }
-
-  // Impede a seleção repetida da mesma pessoa.
-  function atualizarOpcoesPessoas() {
-    const selects = listaPessoas.querySelectorAll(
-      'select[name="pessoas"]'
-    );
-
-    const selecionadas = Array.from(selects)
-      .map(select => select.value)
-      .filter(value => value !== "");
-
-    selects.forEach(function (select) {
-      Array.from(select.options).forEach(function (option) {
-        if (option.value === "") return;
-
-        option.disabled =
-          selecionadas.includes(option.value) &&
-          option.value !== select.value;
-      });
+    checkboxes.forEach(checkbox => {
+      checkbox.checked = false;
+      checkbox.disabled = false;
     });
-  }
 
-  // Cria um campo de seleção para cada pessoa.
-  function atualizarPessoas() {
-    const total = Number(quantidade.value);
-
-    listaPessoas.innerHTML = "";
-
-    if (!total) {
-      pessoasContainer.style.display = "none";
+    if (!capacidade) {
+      quantidadeSelect.innerHTML =
+        '<option value="">Selecione um apartamento primeiro</option>';
       return;
     }
 
-    pessoasContainer.style.display = "block";
+    quantidadeSelect.innerHTML =
+      '<option value="">Selecione a quantidade</option>';
 
-    for (let i = 1; i <= total; i++) {
-      const label = document.createElement("label");
-      label.textContent = "Pessoa " + i + ": ";
+    for (let i = 1; i <= capacidade; i++) {
+      const option = document.createElement('option');
+      option.value = i;
+      option.textContent = i + (i === 1 ? ' pessoa' : ' pessoas');
+      quantidadeSelect.appendChild(option);
+    }
 
-      const select = document.createElement("select");
-      select.name = "pessoas";
-      select.required = true;
+    quantidadeSelect.disabled = false;
+  });
 
-      select.add(new Option("Selecione uma pessoa", ""));
+  quantidadeSelect.addEventListener('change', function () {
+    const quantidade = Number(this.value);
 
-      pessoasDisponiveis.forEach(function (pessoa) {
-        select.add(new Option(pessoa.nome, pessoa.id));
-      });
+    checkboxes.forEach(checkbox => {
+      checkbox.checked = false;
+      checkbox.disabled = false;
+    });
 
-      select.addEventListener(
-        "change",
-        atualizarOpcoesPessoas
+    if (!quantidade) {
+      pessoasContainer.style.display = 'none';
+      return;
+    }
+
+    pessoasContainer.style.display = 'block';
+  });
+
+  checkboxes.forEach(checkbox => {
+    checkbox.addEventListener('change', function () {
+      const quantidade = Number(quantidadeSelect.value);
+
+      const selecionadas = listaPessoas.querySelectorAll(
+        'input[name="pessoas"]:checked'
       );
 
-      listaPessoas.appendChild(label);
-      listaPessoas.appendChild(select);
-      listaPessoas.appendChild(document.createElement("br"));
-    }
-  }
-
-  apartamento.addEventListener("change", atualizarQuantidade);
-  quantidade.addEventListener("change", atualizarPessoas);
-
-  atualizarQuantidade();
+      if (selecionadas.length > quantidade) {
+        this.checked = false;
+        alert('Você selecionou a quantidade máxima de pessoas.');
+      }
+    });
+  });
 </script>
 
 {% endblock %}

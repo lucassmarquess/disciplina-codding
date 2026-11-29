@@ -2,6 +2,7 @@ from django.urls import path
 from hotel.views.pessoas import listar_pessoas, cadastrar_pessoa, editar_pessoa, inativar_pessoa, ativar_pessoa
 from hotel.views.apartamentos import listar_apartamentos, cadastrar_apartamento, editar_apartamento, inativar_apartamento, ativar_apartamento
 from hotel.views.hospedagens import listar_hospedagens, cadastrar_hospedagem, editar_hospedagem, encerrar_hospedagem
+from hotel.views.categorias import listar_categorias, cadastrar_categoria, editar_categoria, excluir_categoria
 
 urlpatterns = [
     #pessoas
@@ -21,4 +22,9 @@ urlpatterns = [
         path('hospedagens/cadastrar', cadastrar_hospedagem, name='cadastrar_hospedagem'),
         path('hospedagens/<int:id>/editar', editar_hospedagem, name='editar_hospedagem'),
         path('hospedagens/encerrar/<int:id>/', encerrar_hospedagem, name='encerrar_hospedagem'),
+    #categorias
+        path('categorias/', listar_categorias, name='listar_categorias'),
+        path('categorias/cadastrar', cadastrar_categoria, name='cadastrar_categoria'),
+        path('categorias/<int:id>/editar', editar_categoria, name='editar_categoria'),
+        path('categorias/<int:id>/excluir', excluir_categoria, name='excluir_categoria')
     ]

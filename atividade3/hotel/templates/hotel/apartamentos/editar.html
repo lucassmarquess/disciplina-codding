@@ -33,33 +33,17 @@
         </div>
 
         <div class="form-group">
-            <label for="preco_diaria">Preço da diária (R$):</label>
-            <input
-                type="number"
-                name="preco_diaria"
-                id="preco_diaria"
-                value="{{ apartamento.preco_diaria }}"
-                step="0.01"
-                min="0"
-                required
-            >
-        </div>
-
-        <div class="form-group">
             <label for="tipo">Tipo:</label>
-
             <select name="tipo" id="tipo" required>
-                <option value="Padrão" {% if apartamento.tipo == 'Padrão' %}selected{% endif %}>
-                    Padrão
-                </option>
-
-                <option value="Luxo" {% if apartamento.tipo == 'Luxo' %}selected{% endif %}>
-                    Luxo
-                </option>
-
-                <option value="Master" {% if apartamento.tipo == 'Master' %}selected{% endif %}>
-                    Master
-                </option>
+                <option value="">Selecione uma categoria</option>
+                {% for categoria in categorias %}
+                    <option 
+                        value="{{ categoria.id }}"
+                        {% if apartamento.tipo.id == categoria.id %}selected{% endif %}
+                    >
+                        {{ categoria.categoria }}
+                    </option>
+                {% endfor %}
             </select>
         </div>
 

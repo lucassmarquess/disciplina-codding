@@ -1,7 +1,8 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from hotel.models import Apartamento
-from django.contrib.auth.decorators import login_required
+from hotel.models import Categoria
+
 
 @login_required
 def listar_apartamentos(request):
@@ -11,36 +12,38 @@ def listar_apartamentos(request):
 
 @login_required
 def cadastrar_apartamento(request):
+    categorias = Categoria.objects.all()
     if request.method == "POST":
         numeracao = request.POST['numeracao']
-        preco_diaria = request.POST["preco_diaria"].replace(",", ".")
-        tipo = request.POST['tipo']
-
+        tipo = get_object_or_404(Categoria, id=request.POST['tipo'])
+        
         Apartamento.objects.create(
             numeracao = numeracao,
-            preco_diaria = preco_diaria,
             tipo = tipo
         )
         
         return redirect("listar_apartamentos")
-    return render(request, "hotel/apartamentos/cadastrar.html")
+    return render(request, "hotel/apartamentos/cadastrar.html", {'categorias':categorias})
 
 @login_required
 def editar_apartamento(request, id):
     apartamento = get_object_or_404(Apartamento, id=id)
+    categorias = Categoria.objects.all()
 
     if request.method == "POST":
         numeracao = request.POST['numeracao']
-        preco_diaria = request.POST["preco_diaria"].replace(",", ".")
-        tipo = request.POST['tipo']
+        tipo = get_object_or_404(Categoria, id=request.POST['tipo'])
 
         apartamento.numeracao = numeracao
-        apartamento.preco_diaria = preco_diaria
         apartamento.tipo = tipo
         apartamento.save()
 
         return redirect("listar_apartamentos")
-    return render(request, "hotel/apartamentos/editar.html", {'apartamento': apartamento})
+    return render(request, "hotel/apartamentos/editar.html", 
+    {
+        'apartamento': apartamento, 
+        'categorias':categorias
+    })
 
 @login_required
 def inativar_apartamento(request, id):

@@ -1,4 +1,4 @@
-
+ 
 {% extends 'base.html' %}
 
 {% block title %}Hospedagens | HotelSystem{% endblock %}
@@ -36,9 +36,9 @@
       <thead>
         <tr>
           <th>ID</th>
-          <th>Numeração</th>
-          <th>Pessoa</th>
+          <th>Hóspedes</th>
           <th>Apartamento</th>
+          <th>Categoria</th>
           <th>Data de início</th>
           <th>Data final</th>
           <th>Status</th>
@@ -50,11 +50,24 @@
         {% for hospedagem in hospedagens %}
         <tr>
           <td>{{ hospedagem.id }}</td>
-          <td>{{ hospedagem.numeracao }}</td>
-          <td>{{ hospedagem.pessoa_id }}</td>
-          <td>{{ hospedagem.apartamento_id }}</td>
-          <td>{{ hospedagem.data_inicio }}</td>
-          <td>{{ hospedagem.data_final|default:"—" }}</td>
+
+          <td>
+            {% for pessoa in hospedagem.pessoas.all %}
+              {{ pessoa.nome }}{% if not forloop.last %}, {% endif %}
+            {% empty %}
+              —
+            {% endfor %}
+          </td>
+
+          <td>{{ hospedagem.apartamento.numeracao }}</td>
+
+          <td>{{ hospedagem.apartamento.tipo.categoria }}</td>
+
+          <td>{{ hospedagem.data_inicio|date:"d/m/Y" }}</td>
+
+          <td>
+            {{ hospedagem.data_final|date:"d/m/Y"|default:"—" }}
+          </td>
 
           <td>
             {% if hospedagem.ativo %}

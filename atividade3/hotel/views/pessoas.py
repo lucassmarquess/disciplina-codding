@@ -1,7 +1,6 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from hotel.models import Pessoa
-from django.contrib.auth.decorators import login_required
 
 # Crie suas views aqui.
 

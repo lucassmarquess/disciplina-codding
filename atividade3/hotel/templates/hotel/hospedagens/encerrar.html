@@ -1,4 +1,4 @@
-
+```django
 {% extends 'base.html' %}
 
 {% block title %}Confirmar Encerramento | HotelSystem{% endblock %}
@@ -35,8 +35,12 @@
     <h3 style="margin-bottom: 20px;">Dados da hospedagem</h3>
 
     <div class="form-group">
-      <label>Hóspede:</label>
-      <input type="text" value="{{ hospedagem.pessoa.nome }}" disabled>
+      <label>Hóspedes:</label>
+      <input
+        type="text"
+        value="{% for pessoa in hospedagem.pessoas.all %}{{ pessoa.nome }}{% if not forloop.last %}, {% endif %}{% empty %}Nenhum hóspede cadastrado{% endfor %}"
+        disabled
+      >
     </div>
 
     <div class="form-group">
@@ -52,7 +56,7 @@
       <label>Tipo:</label>
       <input
         type="text"
-        value="{{ hospedagem.apartamento.tipo }}"
+        value="{{ hospedagem.apartamento.tipo.categoria }}"
         disabled
       >
     </div>
@@ -83,7 +87,7 @@
       <label>Valor da diária:</label>
       <input
         type="text"
-        value="R$ {{ hospedagem.apartamento.preco_diaria|floatformat:2 }}"
+        value="R$ {{ hospedagem.apartamento.tipo.preco|floatformat:2 }}"
         disabled
       >
     </div>
@@ -124,3 +128,4 @@
 </div>
 
 {% endblock %}
+```
