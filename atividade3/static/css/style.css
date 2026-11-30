@@ -770,3 +770,159 @@ a {
   outline: 2px solid var(--color-primary);
   outline-offset: 3px;
 }
+
+
+/* =========================================================
+   19. TEMA ESCURO
+   Sobrescreve as cores do tema claro quando data-theme="dark".
+   ========================================================= */
+
+:root[data-theme="dark"] {
+
+    /* Cores principais */
+    --color-primary: #3985f6;
+    --color-sidebar: #0b1425;
+    --color-sidebar-text: #a3b1c8;
+    --color-background: #111827;
+    --color-surface: #1e293b;
+    --color-text: #e5e7eb;
+    --color-border: #334155;
+
+    /* Status de sucesso */
+    --color-success: #4ade80;
+    --color-success-bg: #123b2a;
+    --color-success-border: #226344;
+
+    /* Status neutros */
+    --color-muted: #cbd5e1;
+    --color-muted-bg: #273449;
+    --color-muted-border: #3b4b61;
+
+    /* Ações perigosas */
+    --color-danger: #f87171;
+    --color-danger-bg: #451f26;
+    --color-danger-border: #71313a;
+
+}
+
+/* Transição suave entre os temas */
+
+body,
+.sidebar,
+.topbar,
+.content-card,
+.card-header,
+.data-table th,
+.data-table td,
+.form-group input,
+.form-group select,
+.theme-toggle,
+.btn {
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+/* =========================================================
+   20. TEXTOS E ELEMENTOS GERAIS
+   ========================================================= */
+
+:root[data-theme="dark"] .page-description,
+:root[data-theme="dark"] .card-header p,
+:root[data-theme="dark"] .form-group small {
+    color: #a3b1c8;
+}
+
+:root[data-theme="dark"] .empty-state {
+    color: #94a3b8;
+}
+
+/* =========================================================
+   21. TABELAS
+   ========================================================= */
+
+:root[data-theme="dark"] .data-table th {
+    background-color: #273449;
+    color: #cbd5e1;
+}
+
+:root[data-theme="dark"] .data-table tbody tr:hover {
+    background-color: #263449;
+}
+
+/* =========================================================
+   22. BOTÕES
+   ========================================================= */
+
+:root[data-theme="dark"] .btn-secondary {
+    background-color: #334155;
+    color: #e2e8f0;
+    border-color: #475569;
+}
+
+:root[data-theme="dark"] .btn-secondary:hover {
+    background-color: #475569;
+}
+
+:root[data-theme="dark"] .btn-danger:hover {
+    background-color: #5c2931;
+}
+
+/* =========================================================
+   23. FORMULÁRIOS
+   ========================================================= */
+
+:root[data-theme="dark"] .form-group input,
+:root[data-theme="dark"] .form-group select {
+    color-scheme: dark;
+}
+
+:root[data-theme="dark"] .form-group input::placeholder {
+    color: #94a3b8;
+}
+
+:root[data-theme="dark"] .form-group input:disabled,
+:root[data-theme="dark"] .form-group select:disabled {
+    background-color: #273449;
+    color: #cbd5e1;
+}
+
+/* =========================================================
+   24. BOTÃO DE ALTERAÇÃO DE TEMA
+   ========================================================= */
+
+:root[data-theme="dark"] .theme-toggle {
+    color: #facc15;
+}
+
+:root[data-theme="dark"] .theme-toggle:hover {
+    background-color: #334155;
+    color: #fde68a;
+}
+
+/* =========================================================
+   25. AJUSTES DA BARRA LATERAL
+   ========================================================= */
+
+:root[data-theme="dark"] .sidebar {
+    background-color: #0b1425;
+}
+
+:root[data-theme="dark"] .sidebar-brand {
+    border-bottom-color: rgba(255, 255, 255, 0.06);
+}
+
+:root[data-theme="dark"] .sidebar-footer {
+    border-top-color: rgba(255, 255, 255, 0.06);
+}
+
+/* =========================================================
+   26. FOCO DOS CAMPOS
+   ========================================================= */
+
+:root[data-theme="dark"] .form-group input:focus,
+:root[data-theme="dark"] .form-group select:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(57, 133, 246, 0.18);
+}
